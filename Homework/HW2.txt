@@ -1,0 +1,56 @@
+// CS4092 - HW2
+// Commands for query tool to create tables
+CREATE TABLE hw2.Movie (
+    movieId INT PRIMARY KEY,
+    title VARCHAR(100),
+    year INT,
+    genres VARCHAR(255)
+);
+
+CREATE TABLE hw2."user" (
+    userId INT PRIMARY KEY,
+    gender VARCHAR(1),
+    age INT
+);
+
+CREATE TABLE hw2.Rating (
+    userId INT,
+    movieId INT,
+    rating NUMERIC(2,1),
+    date DATE,
+    PRIMARY KEY (userId, movieId),
+    FOREIGN KEY (movieId) REFERENCES hw2.Movie(movieId),
+    FOREIGN KEY (userId) REFERENCES hw2."user"(userId)
+);
+
+CREATE TABLE hw2.Tag (
+    userId INT,
+    movieId INT,
+    tag VARCHAR(100),
+    date DATE,
+    PRIMARY KEY (userId, movieId),
+    FOREIGN KEY (movieId) REFERENCES hw2.Movie(movieId),
+    FOREIGN KEY (userId) REFERENCES hw2."user"(userId)
+);
+
+// Commands for query tool to insert data in tables
+INSERT INTO hw2.movie VALUES
+(1, 'Toy Story', 1995, 'Adventure, Animation, Comedy'),
+(2,'Zodiac',2014,'SciFi'),
+(3,'Iron Man 2',2010,'Action, Adventure, Sci-Fi'),
+(4,'Hamlet',2000,'Drama, Romance');
+
+INSERT INTO hw2.user VALUES
+(1,'F',30),
+(2,'M',54),
+(3,'F',22);
+
+INSERT INTO hw2.rating VALUES
+(1,2,3.5,'2005-04-02'),
+(1,3,4,'2010-11-01'),
+(2,4,4,'2001-03-12'),
+(3,1,4.5,'1998-12-10');
+
+INSERT INTO hw2.tag VALUES
+(1,2,'horrifying','2005-04-20'),
+(3,1,'family friendly','1998-12-05');

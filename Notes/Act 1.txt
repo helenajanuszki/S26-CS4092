@@ -1,0 +1,35 @@
+Q1.
+γ section.course_id, section.year; COUNT(takes.sid) → total_students (
+    section ⟕ (section.course_id = takes.course_id ∧ section.year = takes.year) takes
+)
+
+Q2.
+π course.title, section.room_number (
+    σ (section.course_id = course.course_id ∧ course.dept_name = 'CS')
+      (section x course)
+)
+
+Q3.
+π student.id, student.name (
+    σ (student.tot_cred > AvgCred.avg_tot) (
+        student x (γ AVG(tot_cred) → avg_tot (student))
+    )
+)
+
+Q4. 
+π course.title, course.dept_name (
+    σ (sections > 1) (
+        γ section.course_id; COUNT(section.sec_id) → sections (section)
+        ⨝ (course_id = course.course_id) course
+    )
+)
+
+Q5. 
+π course.course_id, course.title (
+    (σ (instructor.salary = max_salary)
+        (instructor x γ MAX(salary) → max_salary (instructor))
+    )
+    ⨝ (instructor.ID = teaches.ID) teaches
+    ⨝ (teaches.course_id = course.course_id) course
+)
+
